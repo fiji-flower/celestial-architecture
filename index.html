@@ -84,13 +84,13 @@ button{font:inherit;color:inherit}
 .name .word{-webkit-background-clip:text;background-clip:text;color:transparent}
 .name .star{font-size:.62em;letter-spacing:0;padding:0;transform:translateY(-.06em)}
 .lab--horizon .name .word{
-  background-image:linear-gradient(100deg,#d8fff2 0%,#a7ecd8 30%,#ffd2e6 65%,#ffefc7 100%);
-  filter:drop-shadow(0 2px 10px rgba(10,7,26,.55)) drop-shadow(0 0 24px rgba(255,184,219,.5))}
-.lab--horizon .name .star{color:#eafff7;filter:drop-shadow(0 0 12px rgba(190,244,224,.9))}
+  background-image:var(--title-sheen);
+  filter:drop-shadow(0 2px 10px rgba(10,7,26,.55)) drop-shadow(0 0 24px var(--title-glow))}
+.lab--horizon .name .star{color:var(--title-star);filter:drop-shadow(0 0 12px var(--title-star-glow))}
 .lab--celestial .name .word{
-  background-image:linear-gradient(100deg,#fff1cf 0%,#ffd7b2 34%,#e7cbff 70%,#c1f5ff 100%);
-  filter:drop-shadow(0 2px 10px rgba(10,7,26,.55)) drop-shadow(0 0 24px rgba(255,208,160,.5))}
-.lab--celestial .name .star{color:#ffe9c4;filter:drop-shadow(0 0 12px rgba(255,214,160,.85))}
+  background-image:var(--title-sheen);
+  filter:drop-shadow(0 2px 10px rgba(10,7,26,.55)) drop-shadow(0 0 24px var(--title-glow))}
+.lab--celestial .name .star{color:var(--title-star);filter:drop-shadow(0 0 12px var(--title-star-glow))}
 
 .cue{position:absolute;bottom:clamp(20px,3.6vh,36px);left:50%;transform:translateX(-50%);margin:0;width:max-content;max-width:92vw;font:500 10px/1.6 var(--mono);letter-spacing:.26em;text-transform:uppercase;color:rgba(246,236,246,.58);text-shadow:0 1px 12px rgba(8,5,22,.8)}
 .cue-touch{display:none}
@@ -106,6 +106,9 @@ body.panel-open .scrim{opacity:1;pointer-events:auto}
 .panel--left{left:10px;transform:translateX(calc(-100% - 26px))}
 .panel--right{right:10px;transform:translateX(calc(100% + 26px))}
 .panel.is-open{visibility:visible;transform:translateX(0);transition:transform .66s var(--ease),visibility 0s}
+/* shared title palette: gateway labels and panel headers use the same sheen */
+.lab--horizon,.panel--horizon{--title-sheen:linear-gradient(100deg,#d8fff2 0%,#a7ecd8 30%,#ffd2e6 65%,#ffefc7 100%);--title-glow:rgba(255,184,219,.5);--title-star:#eafff7;--title-star-glow:rgba(190,244,224,.9)}
+.lab--celestial,.panel--celestial{--title-sheen:linear-gradient(100deg,#fff1cf 0%,#ffd7b2 34%,#e7cbff 70%,#c1f5ff 100%);--title-glow:rgba(255,208,160,.5);--title-star:#ffe9c4;--title-star-glow:rgba(255,214,160,.85)}
 .panel--horizon{--panel-edge:rgba(196,240,224,.35);--panel-glow:#c9f4e3;--panel-kicker:#9fdfc9}
 .panel--celestial{--panel-edge:rgba(255,222,190,.36);--panel-glow:#ffddb5;--panel-kicker:#f3c9a2}
 
@@ -115,9 +118,9 @@ body.panel-open .scrim{opacity:1;pointer-events:auto}
 .panel-glyph svg{width:19px;height:19px;display:block}
 .panel-titles{display:flex;flex-direction:column;gap:3px;min-width:0}
 .panel-kicker{font:600 9px/1 var(--mono);letter-spacing:.28em;text-transform:uppercase;color:var(--panel-kicker)}
-.panel-title{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.panel--horizon .panel-title{font:italic 400 21px/1.15 var(--serif);letter-spacing:.01em;color:#ffe3ee;text-shadow:0 0 18px rgba(255,190,220,.35)}
-.panel--celestial .panel-title{font:400 15px/1.25 var(--display);text-transform:uppercase;letter-spacing:.22em;color:#fff1d6;text-shadow:0 0 18px rgba(255,208,160,.35)}
+.panel-title{margin:-8px -12px;padding:8px 12px;font:400 clamp(14px,1.35vw,18px)/1.22 var(--display);text-transform:uppercase;letter-spacing:.28em;word-spacing:.24em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.panel-title .word{display:inline-block;background-image:var(--title-sheen);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 5px rgba(10,7,26,.6)) drop-shadow(0 0 14px var(--title-glow))}
+.panel-title .star{display:inline-block;font-size:.62em;letter-spacing:0;color:var(--title-star);filter:drop-shadow(0 0 9px var(--title-star-glow));transform:translateY(-.06em)}
 .panel-tools{display:flex;align-items:center;gap:8px;flex:0 0 auto}
 .panel-switch{height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#f2e9f5;font:500 12px/1 var(--sans);letter-spacing:.04em;display:inline-flex;align-items:center;gap:8px;cursor:pointer;transition:background .25s,border-color .25s,color .25s}
 .panel-switch:hover{background:rgba(255,255,255,.12);border-color:var(--panel-edge);color:#fff}
@@ -158,8 +161,8 @@ body.panel-open .scrim{opacity:1;pointer-events:auto}
   .panel-bar{padding:8px 10px 8px 14px;min-height:54px;gap:8px}
   .panel-glyph,.panel-kicker{display:none}
   .panel-titles{gap:0}
-  .panel--horizon .panel-title{font-size:18px}
-  .panel--celestial .panel-title{font-size:11px;letter-spacing:.17em}
+  .panel-title{font-size:clamp(10px,2.9vw,14px);letter-spacing:.16em;word-spacing:.08em}
+  .panel-title .star{display:none}
   .panel-external{display:none}
   .panel-switch{height:34px;padding:0 12px;font-size:11px}
   .panel-switch .switch-long{display:none}
@@ -177,6 +180,13 @@ body.panel-open .scrim{opacity:1;pointer-events:auto}
   .cue-hover{display:none}
   .cue-touch{display:inline}
 }
+@media(max-width:340px){
+  .panel-switch{padding:0 11px}
+  .panel-switch .switch-arrow{display:none}
+}
+@media(max-width:330px){
+  .panel-title{white-space:normal;line-height:1.3}
+}
 @media(hover:none) and (min-width:721px){
   .labs{align-items:flex-start}
   .reveal{opacity:1;filter:none;top:calc(100% + clamp(70px,11vh,110px));max-width:44vw;gap:8px;transform:translateX(-50%)}
@@ -192,6 +202,10 @@ body.panel-open .scrim{opacity:1;pointer-events:auto}
   .hub{padding-top:44px;padding-bottom:10px}
   .reveal{top:calc(100% + 8px);gap:5px}
   .name{font-size:clamp(10px,2.6vw,13px);line-height:1.3;gap:0}
+}
+@media(forced-colors:active){
+  .lab .name .word,.panel-title .word{background-image:none;color:CanvasText;filter:none}
+  .lab .name .star,.panel-title .star{color:CanvasText;filter:none}
 }
 @media(prefers-reduced-motion:reduce){
   .orb-float,.orb-aura,.orb-orbit,.spinner{animation:none}
@@ -312,7 +326,7 @@ body.panel-open .scrim{opacity:1;pointer-events:auto}
       </span>
       <div class="panel-titles">
         <span class="panel-kicker">AM–GEO01</span>
-        <h2 class="panel-title" id="title-horizon">Horizon Laboratory</h2>
+        <h2 class="panel-title" id="title-horizon"><span class="star" aria-hidden="true">✦</span> <span class="word">Horizon</span> <span class="word">Laboratory</span> <span class="star" aria-hidden="true">✦</span></h2>
       </div>
     </div>
     <div class="panel-tools">
@@ -339,7 +353,7 @@ body.panel-open .scrim{opacity:1;pointer-events:auto}
       </span>
       <div class="panel-titles">
         <span class="panel-kicker">AM–CEL01</span>
-        <h2 class="panel-title" id="title-celestial">Celestial Architecture</h2>
+        <h2 class="panel-title" id="title-celestial"><span class="star" aria-hidden="true">✦</span> <span class="word">Celestial</span> <span class="word">Architecture</span> <span class="star" aria-hidden="true">✦</span></h2>
       </div>
     </div>
     <div class="panel-tools">
