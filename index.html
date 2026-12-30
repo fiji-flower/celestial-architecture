@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>Horizon Laboratory &amp; Celestial Architecture · AngelMech</title>
-<meta name="description" content="Two laboratories for light and place. Enter the Horizon Laboratory (AM–GEO01) or Celestial Architecture (AM–CEL01).">
+<title>Horizon Laboratory, Midnight Radiance &amp; Celestial Architecture · AngelMech</title>
+<meta name="description" content="Three laboratories for light, moon and place. Enter the Horizon Laboratory (AM–GEO01), Midnight Radiance (AM–LUX01) or Celestial Architecture (AM–CEL01).">
 <style>
 :root{
   --ink:#f5ebf5;
@@ -19,6 +19,7 @@
 html,body{height:100%}
 body{margin:0;background:#0d0a1e;color:var(--ink);font-family:var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 button{font:inherit;color:inherit}
+.glyph-sprite{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
 
 /* ---- sunset canvas and atmosphere ---- */
 #sky{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
@@ -35,19 +36,26 @@ button{font:inherit;color:inherit}
 .top-meta{color:rgba(244,233,244,.58);letter-spacing:.22em;white-space:nowrap;text-shadow:0 1px 10px rgba(10,6,26,.55)}
 .top-meta span{opacity:.5;margin:0 4px}
 
-/* ---- center stage: two luminous labs ---- */
+/* ---- center stage: three luminous labs in a Seed of Life triangle ---- */
 .hub{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(70px,12vh,120px) 18px clamp(64px,10vh,96px);text-align:center;pointer-events:none}
 .eyebrow{position:absolute;top:clamp(80px,12.5vh,116px);left:50%;transform:translateX(-50%);margin:0;display:flex;align-items:center;gap:16px;white-space:nowrap;font:600 10px/1 var(--mono);letter-spacing:.42em;text-transform:uppercase;color:rgba(250,238,248,.78);text-shadow:0 2px 14px rgba(8,5,22,.85)}
 .eyebrow::before,.eyebrow::after{content:"";width:clamp(24px,5vw,64px);height:1px;background:linear-gradient(90deg,transparent,rgba(255,236,236,.5))}
 .eyebrow::after{transform:scaleX(-1)}
-.labs{display:flex;align-items:flex-start;justify-content:center;gap:clamp(44px,13vw,210px);pointer-events:auto}
+.labs{--orb:clamp(122px,13.8vw,174px);position:relative;display:grid;grid-template-columns:repeat(2,var(--orb));grid-template-rows:repeat(2,var(--orb));column-gap:calc(var(--orb)*.84);row-gap:calc(var(--orb)*.593);align-items:center;justify-items:center;pointer-events:auto}
+.lattice{position:absolute;z-index:0;left:50%;top:60%;width:calc(var(--orb)*3.3);height:calc(var(--orb)*3.3);transform:translate(-50%,-50%);pointer-events:none;opacity:.56;overflow:visible;transition:opacity .7s ease}
+.lattice .rings{transform-origin:300px 300px;animation:turn 200s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+.labs:hover .lattice,.labs:focus-within .lattice{opacity:.9}
 
-.lab{position:relative;display:flex;align-items:center;justify-content:center;border-radius:50%;text-decoration:none;color:inherit;outline:none;-webkit-tap-highlight-color:transparent;--orb:clamp(128px,15.5vw,190px);pointer-events:auto}
-.lab--horizon{--aura-a:rgba(238,196,222,.5);--aura-b:rgba(184,232,214,.34);--ring-line:rgba(216,246,236,.42);--spark:#e6fff5;--spark-glow:rgba(190,244,224,.9);--disc-bottom:rgba(184,232,214,.16);--edge:rgba(204,242,230,.42);--edge-bright:rgba(232,255,246,.8);--shadow:rgba(238,194,217,.34);--shadow-strong:rgba(244,200,224,.5);--icon-glow:rgba(255,204,226,.5);--icon-glow-strong:rgba(200,245,226,.8)}
-.lab--celestial{--aura-a:rgba(255,183,142,.48);--aura-b:rgba(190,214,255,.3);--ring-line:rgba(255,226,196,.42);--spark:#ffeccd;--spark-glow:rgba(255,214,160,.95);--disc-bottom:rgba(255,170,120,.18);--edge:rgba(255,222,188,.44);--edge-bright:rgba(255,240,214,.85);--shadow:rgba(255,166,128,.32);--shadow-strong:rgba(255,184,140,.48);--icon-glow:rgba(255,196,130,.55);--icon-glow-strong:rgba(190,230,255,.8)}
+.lab{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;border-radius:50%;text-decoration:none;color:inherit;outline:none;-webkit-tap-highlight-color:transparent;pointer-events:auto}
+.lab:hover,.lab:focus-visible,.lab.is-open{z-index:3}
+.lab--horizon{--aura-a:rgba(238,196,222,.5);--aura-b:rgba(184,232,214,.34);--ring-line:rgba(216,246,236,.42);--spark:#e6fff5;--spark-glow:rgba(190,244,224,.9);--disc-bottom:rgba(184,232,214,.16);--edge:rgba(204,242,230,.42);--edge-bright:rgba(232,255,246,.8);--shadow:rgba(238,194,217,.34);--shadow-strong:rgba(244,200,224,.5);--icon-glow:rgba(255,204,226,.5);--icon-glow-strong:rgba(200,245,226,.8);grid-column:1;grid-row:2}
+.lab--celestial{--aura-a:rgba(255,183,142,.48);--aura-b:rgba(190,214,255,.3);--ring-line:rgba(255,226,196,.42);--spark:#ffeccd;--spark-glow:rgba(255,214,160,.95);--disc-bottom:rgba(255,170,120,.18);--edge:rgba(255,222,188,.44);--edge-bright:rgba(255,240,214,.85);--shadow:rgba(255,166,128,.32);--shadow-strong:rgba(255,184,140,.48);--icon-glow:rgba(255,196,130,.55);--icon-glow-strong:rgba(190,230,255,.8);grid-column:2;grid-row:2}
+.lab--midnight{--aura-a:rgba(168,196,255,.5);--aura-b:rgba(180,242,226,.34);--ring-line:rgba(205,230,255,.44);--spark:#e9f7ff;--spark-glow:rgba(168,224,255,.92);--disc-bottom:rgba(96,118,220,.22);--edge:rgba(204,224,255,.44);--edge-bright:rgba(240,248,255,.88);--shadow:rgba(112,146,255,.34);--shadow-strong:rgba(144,190,255,.5);--icon-glow:rgba(176,216,255,.55);--icon-glow-strong:rgba(190,250,236,.85);grid-column:1/-1;grid-row:1}
 
 .orb-float{display:grid;place-items:center;animation:float 9s ease-in-out infinite;will-change:transform}
 .lab--celestial .orb-float{animation-delay:-4.2s}
+.lab--midnight .orb-float{animation-delay:-6.6s}
 @keyframes float{50%{transform:translateY(-8px)}}
 .orb-shell{position:relative;width:var(--orb);height:var(--orb);display:grid;place-items:center;border-radius:50%;transition:transform .55s var(--ease)}
 .lab:hover .orb-shell,.lab:focus-visible .orb-shell,.lab.is-open .orb-shell{transform:scale(1.055)}
@@ -71,7 +79,8 @@ button{font:inherit;color:inherit}
 .lab:focus-visible .orb-disc{outline:2px solid #fff3dc;outline-offset:10px}
 
 /* ---- hover typographies ---- */
-.reveal{position:absolute;top:calc(100% + clamp(22px,3.2vh,34px));left:50%;display:flex;flex-direction:column;align-items:center;gap:11px;width:max-content;max-width:88vw;opacity:0;filter:blur(9px);transform:translate(-50%,14px);transition:opacity .5s ease,transform .65s var(--ease),filter .5s ease;pointer-events:none}
+.reveal{position:absolute;top:calc(100% + clamp(14px,2.2vh,24px));left:50%;display:flex;flex-direction:column;align-items:center;gap:11px;width:max-content;max-width:88vw;opacity:0;filter:blur(9px);transform:translate(-50%,14px);transition:opacity .5s ease,transform .65s var(--ease),filter .5s ease;pointer-events:none;isolation:isolate}
+.reveal::before{content:"";position:absolute;z-index:-1;inset:-22px -34px;border-radius:22px;background:radial-gradient(ellipse at center,rgba(9,7,24,.68) 0%,rgba(9,7,24,.5) 40%,rgba(9,7,24,.22) 62%,rgba(9,7,24,0) 80%);pointer-events:none}
 .lab:hover .reveal,.lab:focus-visible .reveal,.lab.is-open .reveal{opacity:1;filter:blur(0);transform:translate(-50%,0)}
 .kicker{display:inline-flex;align-items:center;gap:10px;font:600 10px/1 var(--mono);letter-spacing:.36em;text-transform:uppercase;padding-left:.36em}
 .kicker i{display:block;width:18px;height:1px;opacity:.6}
@@ -80,17 +89,11 @@ button{font:inherit;color:inherit}
 .lab--horizon .kicker i{background:linear-gradient(90deg,transparent,#c4f1e1)}
 .lab--celestial .kicker{color:#ffd9b0;text-shadow:0 1px 10px rgba(8,5,22,.7)}
 .lab--celestial .kicker i{background:linear-gradient(90deg,transparent,#ffd9b0)}
+.lab--midnight .kicker{color:#bfe4f4;text-shadow:0 1px 10px rgba(8,5,22,.7)}
+.lab--midnight .kicker i{background:linear-gradient(90deg,transparent,#bfe4f4)}
 .name{margin:0;font:400 clamp(17px,1.72vw,25px)/1.25 var(--display);text-transform:uppercase;letter-spacing:.3em;padding-left:.3em;white-space:nowrap;display:flex;align-items:center;gap:.55em}
-.name .word{-webkit-background-clip:text;background-clip:text;color:transparent}
-.name .star{font-size:.62em;letter-spacing:0;padding:0;transform:translateY(-.06em)}
-.lab--horizon .name .word{
-  background-image:var(--title-sheen);
-  filter:drop-shadow(0 2px 10px rgba(10,7,26,.55)) drop-shadow(0 0 24px var(--title-glow))}
-.lab--horizon .name .star{color:var(--title-star);filter:drop-shadow(0 0 12px var(--title-star-glow))}
-.lab--celestial .name .word{
-  background-image:var(--title-sheen);
-  filter:drop-shadow(0 2px 10px rgba(10,7,26,.55)) drop-shadow(0 0 24px var(--title-glow))}
-.lab--celestial .name .star{color:var(--title-star);filter:drop-shadow(0 0 12px var(--title-star-glow))}
+.name .word{-webkit-background-clip:text;background-clip:text;color:transparent;background-image:var(--title-sheen);filter:drop-shadow(0 2px 10px rgba(10,7,26,.55)) drop-shadow(0 0 24px var(--title-glow))}
+.name .star{font-size:.62em;letter-spacing:0;padding:0;transform:translateY(-.06em);color:var(--title-star);filter:drop-shadow(0 0 12px var(--title-star-glow))}
 
 .cue{position:absolute;bottom:clamp(20px,3.6vh,36px);left:50%;transform:translateX(-50%);margin:0;width:max-content;max-width:92vw;font:500 10px/1.6 var(--mono);letter-spacing:.26em;text-transform:uppercase;color:rgba(246,236,246,.58);text-shadow:0 1px 12px rgba(8,5,22,.8)}
 .cue-touch{display:none}
@@ -106,11 +109,15 @@ body.panel-open .scrim{opacity:1;pointer-events:auto}
 .panel--left{left:10px;transform:translateX(calc(-100% - 26px))}
 .panel--right{right:10px;transform:translateX(calc(100% + 26px))}
 .panel.is-open{visibility:visible;transform:translateX(0);transition:transform .66s var(--ease),visibility 0s}
+.panel--top{left:50%;transform:translate(-50%,calc(-100% - 26px))}
+.panel--top.is-open{transform:translate(-50%,0)}
 /* shared title palette: gateway labels and panel headers use the same sheen */
 .lab--horizon,.panel--horizon{--title-sheen:linear-gradient(100deg,#d8fff2 0%,#a7ecd8 30%,#ffd2e6 65%,#ffefc7 100%);--title-glow:rgba(255,184,219,.5);--title-star:#eafff7;--title-star-glow:rgba(190,244,224,.9)}
 .lab--celestial,.panel--celestial{--title-sheen:linear-gradient(100deg,#fff1cf 0%,#ffd7b2 34%,#e7cbff 70%,#c1f5ff 100%);--title-glow:rgba(255,208,160,.5);--title-star:#ffe9c4;--title-star-glow:rgba(255,214,160,.85)}
+.lab--midnight,.panel--midnight{--title-sheen:linear-gradient(100deg,#f7d8f5 0%,#cfd8ff 32%,#d1f8ee 67%,#fff2cd 100%);--title-glow:rgba(168,204,255,.5);--title-star:#e9f7ff;--title-star-glow:rgba(164,224,255,.9)}
 .panel--horizon{--panel-edge:rgba(196,240,224,.35);--panel-glow:#c9f4e3;--panel-kicker:#9fdfc9}
 .panel--celestial{--panel-edge:rgba(255,222,190,.36);--panel-glow:#ffddb5;--panel-kicker:#f3c9a2}
+.panel--midnight{--panel-edge:rgba(200,224,255,.36);--panel-glow:#cfe4ff;--panel-kicker:#a7d4ea}
 
 .panel-bar{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 12px 10px 18px;min-height:58px;background:linear-gradient(180deg,rgba(34,29,58,.92),rgba(22,18,42,.78));border-bottom:1px solid rgba(255,255,255,.08)}
 .panel-id{display:flex;align-items:center;gap:12px;min-width:0}
@@ -122,10 +129,11 @@ body.panel-open .scrim{opacity:1;pointer-events:auto}
 .panel-title .word{display:inline-block;background-image:var(--title-sheen);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 5px rgba(10,7,26,.6)) drop-shadow(0 0 14px var(--title-glow))}
 .panel-title .star{display:inline-block;font-size:.62em;letter-spacing:0;color:var(--title-star);filter:drop-shadow(0 0 9px var(--title-star-glow));transform:translateY(-.06em)}
 .panel-tools{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.panel-switches{display:flex;align-items:center;gap:6px}
 .panel-switch{height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#f2e9f5;font:500 12px/1 var(--sans);letter-spacing:.04em;display:inline-flex;align-items:center;gap:8px;cursor:pointer;transition:background .25s,border-color .25s,color .25s}
 .panel-switch:hover{background:rgba(255,255,255,.12);border-color:var(--panel-edge);color:#fff}
 .panel-switch .switch-short{display:none}
-.panel-switch .switch-arrow{color:var(--panel-glow)}
+.panel-switch .switch-glyph{width:15px;height:15px;display:block;flex:0 0 auto;color:var(--panel-glow)}
 .panel-external,.panel-close{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#f2e9f5;cursor:pointer;text-decoration:none;padding:0;transition:background .25s,border-color .25s,color .25s,transform .25s}
 .panel-external:hover,.panel-close:hover{background:#f6e7ef;color:#221a34;border-color:#fff}
 .panel-external svg,.panel-close svg{width:16px;height:16px;display:block}
@@ -144,54 +152,68 @@ body.panel-open .scrim{opacity:1;pointer-events:auto}
   .panel--right{right:8px}
   .panel{top:8px;bottom:8px}
 }
+@media(max-width:900px){
+  .panel-switch{padding:0 11px}
+  .panel-switch .switch-long{display:none}
+  .panel-switch .switch-short{display:inline}
+  .panel-title{letter-spacing:.22em;word-spacing:.16em}
+}
 @media(max-width:720px){
   .topbar{padding:18px 18px;font-size:9.5px;letter-spacing:.2em}
   .brand{gap:9px;letter-spacing:.22em}
   .top-meta{display:none}
   .hub{padding-top:64px;padding-bottom:84px}
   .eyebrow{top:70px;font-size:9px;letter-spacing:.3em;gap:11px}
-  .labs{gap:clamp(18px,7vw,60px);align-items:flex-start}
-  .lab{--orb:clamp(98px,26vw,128px)}
+  .labs{display:flex;align-items:flex-start;justify-content:center;gap:clamp(5px,2.4vw,22px);--orb:clamp(70px,24vw,118px)}
+  .lattice{top:50%;width:calc(var(--orb)*3.6);height:calc(var(--orb)*3.6);opacity:.3}
   .lab:focus-visible .orb-disc{outline-offset:6px}
   .orb-orbit{inset:-12%}
 
   .panel{top:0;bottom:0;left:0;right:0;width:100vw;border-radius:0;border:0}
   .panel--left{transform:translateX(-104%)}
   .panel--right{transform:translateX(104%)}
+  .panel--top{transform:translateY(-104%)}
+  .panel--top.is-open{transform:translateY(0)}
   .panel-bar{padding:8px 10px 8px 14px;min-height:54px;gap:8px}
   .panel-glyph,.panel-kicker{display:none}
   .panel-titles{gap:0}
   .panel-title{font-size:clamp(10px,2.9vw,14px);letter-spacing:.16em;word-spacing:.08em}
   .panel-title .star{display:none}
   .panel-external{display:none}
-  .panel-switch{height:34px;padding:0 12px;font-size:11px}
-  .panel-switch .switch-long{display:none}
-  .panel-switch .switch-short{display:inline}
+  .panel-switches{gap:5px}
+  .panel-switch{width:34px;height:34px;padding:0;justify-content:center;gap:0;font-size:0}
+  .panel-switch .switch-long,.panel-switch .switch-short{display:none}
+  .panel-switch .switch-glyph{width:17px;height:17px}
   .panel-close{width:34px;height:34px}
 
   /* labels stay visible on touch screens, set low over the dark sea */
-  .reveal{position:absolute;top:calc(100% + clamp(74px,12vh,122px));left:50%;margin:0;opacity:1;filter:none;transform:translateX(-50%);max-width:44vw;gap:8px;pointer-events:none}
+  .reveal{position:absolute;top:calc(100% + 12px);left:50%;margin:0;opacity:1;filter:none;transform:translateX(-50%);max-width:30vw;gap:6px;pointer-events:none}
   .lab:hover .reveal,.lab:focus-visible .reveal,.lab.is-open .reveal{transform:translateX(-50%)}
-  .kicker{font-size:8px;letter-spacing:.24em;padding-left:.24em;gap:6px}
-  .kicker i{width:12px}
-  .name{font-size:clamp(10.5px,3vw,13px);letter-spacing:.17em;padding-left:.17em;white-space:normal;flex-direction:column;justify-content:center;gap:2px 0;line-height:1.55;text-align:center}
+  .kicker{font-size:8px;letter-spacing:.18em;padding-left:.18em;gap:0}
+  .kicker i{display:none}
+  .name{font-size:clamp(8.5px,2.45vw,11.5px);letter-spacing:.11em;padding-left:.11em;white-space:normal;flex-direction:column;justify-content:center;gap:2px 0;line-height:1.5;text-align:center}
   .name .star{display:none}
   .cue{font-size:8.5px;letter-spacing:.2em;bottom:20px}
   .cue-hover{display:none}
   .cue-touch{display:inline}
 }
 @media(max-width:340px){
-  .panel-switch{padding:0 11px}
-  .panel-switch .switch-arrow{display:none}
+  .eyebrow{font-size:8.5px;letter-spacing:.22em;gap:8px}
+  .eyebrow::before,.eyebrow::after{width:16px}
+  .panel-switch{width:32px;height:32px}
+  .panel-close{width:32px;height:32px}
+  .name{font-size:8px;letter-spacing:.07em;padding-left:.07em}
 }
 @media(max-width:330px){
   .panel-title{white-space:normal;line-height:1.3}
 }
 @media(hover:none) and (min-width:721px){
-  .labs{align-items:flex-start}
-  .reveal{opacity:1;filter:none;top:calc(100% + clamp(70px,11vh,110px));max-width:44vw;gap:8px;transform:translateX(-50%)}
+  .labs{display:flex;align-items:flex-start;justify-content:center;gap:clamp(24px,6vw,84px);--orb:clamp(96px,16vw,148px)}
+  .lattice{top:50%;opacity:.4}
+  .reveal{opacity:1;filter:none;top:calc(100% + clamp(16px,2.6vh,28px));max-width:30vw;gap:8px;transform:translateX(-50%)}
   .lab:hover .reveal,.lab:focus-visible .reveal,.lab.is-open .reveal{transform:translateX(-50%)}
-  .name{font-size:clamp(13px,1.7vw,19px);white-space:normal;flex-direction:column;justify-content:center;gap:2px 0;line-height:1.5;text-align:center}
+  .kicker i{display:none}
+  .name{font-size:clamp(12px,1.5vw,17px);white-space:normal;flex-direction:column;justify-content:center;gap:2px 0;line-height:1.5;text-align:center}
   .name .star{display:none}
   .cue-hover{display:none}
   .cue-touch{display:inline}
@@ -200,20 +222,48 @@ body.panel-open .scrim{opacity:1;pointer-events:auto}
 @media(max-width:720px) and (max-height:480px),(hover:none) and (min-width:721px) and (max-height:640px){
   .eyebrow,.cue{display:none}
   .hub{padding-top:44px;padding-bottom:10px}
+  .lattice{opacity:.22}
   .reveal{top:calc(100% + 8px);gap:5px}
-  .name{font-size:clamp(10px,2.6vw,13px);line-height:1.3;gap:0}
+  .name{font-size:clamp(9px,2.4vw,12px);line-height:1.3;gap:0}
+}
+@media(hover:hover) and (min-width:721px) and (max-height:680px){
+  .labs{--orb:clamp(96px,10.2vw,132px)}
+  .eyebrow{top:clamp(54px,8vh,72px);font-size:9.5px}
+  .hub{padding-top:52px;padding-bottom:44px}
+}
+@media(hover:hover) and (min-width:721px) and (max-height:560px){
+  .labs{--orb:clamp(88px,9.4vw,120px)}
+  .hub{padding-bottom:20px}
+  .cue{display:none}
+}
+@media(max-width:720px),(hover:none){
+  .reveal::before{content:"";position:absolute;z-index:-1;inset:-7px -6px;border-radius:12px;border:1px solid rgba(255,255,255,.09);background:rgba(11,9,28,.56);box-shadow:0 14px 30px -18px rgba(4,3,14,.85);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+}
+/* narrower label plates on the tightest phones: keep this after the shared plate rule */
+@media(max-width:340px){
+  .reveal::before{inset:-6px -3px;border-radius:11px}
+}
+@media(max-width:310px) and (max-height:480px){
+  .reveal::before{inset:-5px -1px;border-radius:9px}
 }
 @media(forced-colors:active){
+  .lattice,.reveal::before{display:none}
+  .panel-switch .switch-glyph{color:CanvasText}
   .lab .name .word,.panel-title .word{background-image:none;color:CanvasText;filter:none}
   .lab .name .star,.panel-title .star{color:CanvasText;filter:none}
 }
 @media(prefers-reduced-motion:reduce){
-  .orb-float,.orb-aura,.orb-orbit,.spinner{animation:none}
+  .orb-float,.orb-aura,.orb-orbit,.spinner,.lattice .rings{animation:none}
   .panel,.panel.is-open,.reveal,.orb-shell,.orb-disc,.orb-disc svg,.scrim{transition-duration:.01s}
 }
 </style>
 </head>
 <body>
+<svg class="glyph-sprite" aria-hidden="true" focusable="false">
+  <symbol id="glyph-horizon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3.5 17.5h17"/><path d="M7 17.5a5 5 0 0 1 10 0"/><path d="M12 4.5v2.2M5.9 7.6l1.5 1.5M18.1 7.6l-1.5 1.5"/><path d="M9.5 20.5h5"/></g></symbol>
+  <symbol id="glyph-celestial" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4.6"/><ellipse cx="12" cy="12" rx="10" ry="3.4" transform="rotate(-20 12 12)"/><circle cx="20.2" cy="7.4" r=".9" fill="currentColor" stroke="none"/></g></symbol>
+  <symbol id="glyph-midnight" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.6" opacity=".45"/><circle cx="12" cy="7.4" r="4.3"/><circle cx="8" cy="14.5" r="4.3"/><circle cx="16" cy="14.5" r="4.3"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/></g></symbol>
+</svg>
 <canvas id="sky" aria-hidden="true"></canvas>
 <div class="grain" aria-hidden="true"></div>
 <div class="vignette" aria-hidden="true"></div>
@@ -223,12 +273,92 @@ body.panel-open .scrim{opacity:1;pointer-events:auto}
     <svg class="brand-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6c.5 5.5 4.9 9.9 10.4 10.4-5.5.5-9.9 4.9-10.4 10.4C11.5 16.9 7.1 12.5 1.6 12 7.1 11.5 11.5 7.1 12 1.6Z" fill="currentColor"/></svg>
     <span class="brand-name">AngelMech</span>
   </div>
-  <div class="top-meta" aria-hidden="true">AM–GEO01 <span>·</span> AM–CEL01</div>
+  <div class="top-meta" aria-hidden="true">AM–GEO01 <span>·</span> AM–LUX01 <span>·</span> AM–CEL01</div>
 </header>
 
 <main class="hub" id="hub">
-  <h1 class="eyebrow">Two laboratories of light</h1>
+  <h1 class="eyebrow">Three laboratories of light</h1>
   <nav class="labs" aria-label="Choose a laboratory">
+    <svg class="lattice" viewBox="0 0 600 600" aria-hidden="true">
+      <defs>
+        <linearGradient id="folGrad" x1="0" y1="0" x2="600" y2="600" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#f7d8f5"/><stop offset=".34" stop-color="#cfd8ff"/><stop offset=".67" stop-color="#d1f8ee"/><stop offset="1" stop-color="#fff2cd"/>
+        </linearGradient>
+      </defs>
+      <g class="rings" fill="none" stroke="url(#folGrad)" stroke-width="1.15" stroke-linecap="round">
+        <circle cx="300" cy="300" r="90"/>
+        <circle cx="390" cy="300" r="90"/>
+        <circle cx="345" cy="377.94" r="90"/>
+        <circle cx="255" cy="377.94" r="90"/>
+        <circle cx="210" cy="300" r="90"/>
+        <circle cx="255" cy="222.06" r="90"/>
+        <circle cx="345" cy="222.06" r="90"/>
+        <circle cx="480" cy="300" r="180"/>
+        <circle cx="390" cy="455.88" r="180"/>
+        <circle cx="210" cy="455.88" r="180"/>
+        <circle cx="120" cy="300" r="180"/>
+        <circle cx="210" cy="144.12" r="180"/>
+        <circle cx="390" cy="144.12" r="180"/>
+        <circle cx="435" cy="377.94" r="155.88"/>
+        <circle cx="300" cy="455.88" r="155.88"/>
+        <circle cx="165" cy="377.94" r="155.88"/>
+        <circle cx="165" cy="222.06" r="155.88"/>
+        <circle cx="300" cy="144.12" r="155.88"/>
+        <circle cx="435" cy="222.06" r="155.88"/>
+        <circle cx="300" cy="300" r="270" opacity=".55"/>
+      </g>
+    </svg>
+
+    <a class="lab lab--midnight" id="lab-midnight" href="AM-LUX01-Midnight-Radiance-v3.html" data-lab="midnight" aria-haspopup="dialog" aria-controls="panel-midnight" aria-expanded="false">
+      <span class="orb-float">
+        <span class="orb-shell">
+          <span class="orb-aura" aria-hidden="true"></span>
+          <span class="orb-orbit" aria-hidden="true"></span>
+          <span class="orb-disc">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <defs>
+                <radialGradient id="luxMoon" cx=".36" cy=".28" r=".92">
+                  <stop offset="0" stop-color="#fffaf7"/><stop offset=".48" stop-color="#f3dff7"/><stop offset=".82" stop-color="#c7b0ef"/><stop offset="1" stop-color="#8e79c9"/>
+                </radialGradient>
+                <linearGradient id="luxRing" x1="18" y1="98" x2="102" y2="22" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#b4eedc"/><stop offset=".34" stop-color="#bfe0ff"/><stop offset=".66" stop-color="#e4c8ff"/><stop offset="1" stop-color="#fff0d2"/>
+                </linearGradient>
+                <radialGradient id="luxHalo" cx=".5" cy=".5" r=".5">
+                  <stop offset="0" stop-color="#cdd8ff" stop-opacity=".72"/><stop offset=".55" stop-color="#b4eedc" stop-opacity=".18"/><stop offset="1" stop-color="#b4eedc" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <circle cx="60" cy="60" r="55" fill="url(#luxHalo)" opacity=".58"/>
+              <g fill="none" stroke="url(#luxRing)" stroke-width="1.25" opacity=".62">
+                <circle cx="60" cy="60" r="17"/>
+                <circle cx="77" cy="60" r="17"/>
+                <circle cx="68.5" cy="74.72" r="17"/>
+                <circle cx="51.5" cy="74.72" r="17"/>
+                <circle cx="43" cy="60" r="17"/>
+                <circle cx="51.5" cy="45.28" r="17"/>
+                <circle cx="68.5" cy="45.28" r="17"/>
+              </g>
+              <circle cx="60" cy="60" r="36" fill="none" stroke="url(#luxRing)" stroke-width="1.1" opacity=".35"/>
+              <circle cx="60" cy="60" r="14.5" fill="url(#luxMoon)"/>
+              <path d="M52 54.5q8-3.4 16 0" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1.2" stroke-linecap="round"/>
+              <circle cx="54.8" cy="63.4" r="2.4" fill="#8f79bd" fill-opacity=".22"/>
+              <circle cx="63.6" cy="66.5" r="1.7" fill="#8f79bd" fill-opacity=".18"/>
+              <path d="M43.5 44.8a23 23 0 0 1 33 0" fill="none" stroke="#d7f6ff" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+              <path d="M38.2 41.2a30 30 0 0 1 43.6 0" fill="none" stroke="#e4c8ff" stroke-width="1.4" stroke-linecap="round" opacity=".48"/>
+              <circle cx="91" cy="29.5" r="4.6" fill="#b9f7e6"/>
+              <circle cx="91" cy="29.5" r="8.5" fill="none" stroke="#b4eedc" stroke-opacity=".4" stroke-width="1"/>
+              <path d="m85 83 1.3 3.5 3.5 1.3-3.5 1.3L85 92.6l-1.3-3.5-3.5-1.3 3.5-1.3Z" fill="#e9f7ff"/>
+              <path d="m29 78 1 2.8 2.8 1-2.8 1-1 2.8-1-2.8-2.8-1 2.8-1Z" fill="#d1f8ee" opacity=".9"/>
+              <circle cx="30" cy="38" r="1.3" fill="#fff0d2" opacity=".9"/>
+              <circle cx="96" cy="57" r="1.2" fill="#e9f7ff" opacity=".85"/>
+            </svg>
+          </span>
+        </span>
+      </span>
+      <span class="reveal">
+        <span class="kicker"><i aria-hidden="true"></i>AM–LUX01<i aria-hidden="true"></i></span>
+        <span class="name"><span class="star" aria-hidden="true">✦</span><span class="word">Midnight</span><span class="word">Radiance</span><span class="star" aria-hidden="true">✦</span></span>
+      </span>
+    </a>
 
     <a class="lab lab--horizon" id="lab-horizon" href="AM-GEO01-Horizon-Laboratory.html" data-lab="horizon" aria-haspopup="dialog" aria-controls="panel-horizon" aria-expanded="false">
       <span class="orb-float">
@@ -313,7 +443,7 @@ body.panel-open .scrim{opacity:1;pointer-events:auto}
     </a>
 
   </nav>
-  <p class="cue"><span class="cue-hover">Hover to reveal &nbsp;·&nbsp; select to open in a side panel</span><span class="cue-touch">Select a laboratory to open it</span></p>
+  <p class="cue"><span class="cue-hover">Hover to reveal &nbsp;·&nbsp; select to open in a panel</span><span class="cue-touch">Select a laboratory to open it</span></p>
 </main>
 
 <div class="scrim" id="scrim" aria-hidden="true"></div>
@@ -322,7 +452,7 @@ body.panel-open .scrim{opacity:1;pointer-events:auto}
   <header class="panel-bar">
     <div class="panel-id">
       <span class="panel-glyph" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3.5 17.5h17"/><path d="M7 17.5a5 5 0 0 1 10 0"/><path d="M12 4.5v2.2M5.9 7.6l1.5 1.5M18.1 7.6l-1.5 1.5"/><path d="M9.5 20.5h5"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#glyph-horizon"/></svg>
       </span>
       <div class="panel-titles">
         <span class="panel-kicker">AM–GEO01</span>
@@ -330,7 +460,16 @@ body.panel-open .scrim{opacity:1;pointer-events:auto}
       </div>
     </div>
     <div class="panel-tools">
-      <button class="panel-switch" type="button" data-open="celestial"><span class="switch-long">Celestial Architecture</span><span class="switch-short">Celestial</span><span class="switch-arrow" aria-hidden="true">✦</span></button>
+      <div class="panel-switches" role="group" aria-label="Switch laboratory">
+        <button class="panel-switch" type="button" data-open="celestial" aria-label="Switch to Celestial Architecture" title="Celestial Architecture">
+          <svg class="switch-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#glyph-celestial"/></svg>
+          <span class="switch-long">Celestial Architecture</span><span class="switch-short">Celestial</span>
+        </button>
+        <button class="panel-switch" type="button" data-open="midnight" aria-label="Switch to Midnight Radiance" title="Midnight Radiance">
+          <svg class="switch-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#glyph-midnight"/></svg>
+          <span class="switch-long">Midnight Radiance</span><span class="switch-short">Midnight</span>
+        </button>
+      </div>
       <a class="panel-external" href="AM-GEO01-Horizon-Laboratory.html" target="_blank" rel="noopener" aria-label="Open Horizon Laboratory in a new tab" title="Open in new tab">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
       </a>
@@ -349,7 +488,7 @@ body.panel-open .scrim{opacity:1;pointer-events:auto}
   <header class="panel-bar">
     <div class="panel-id">
       <span class="panel-glyph" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4.6"/><ellipse cx="12" cy="12" rx="10" ry="3.4" transform="rotate(-20 12 12)"/><circle cx="20.2" cy="7.4" r=".9" fill="currentColor" stroke="none"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#glyph-celestial"/></svg>
       </span>
       <div class="panel-titles">
         <span class="panel-kicker">AM–CEL01</span>
@@ -357,7 +496,16 @@ body.panel-open .scrim{opacity:1;pointer-events:auto}
       </div>
     </div>
     <div class="panel-tools">
-      <button class="panel-switch" type="button" data-open="horizon"><span class="switch-arrow" aria-hidden="true">←</span><span class="switch-long">Horizon Laboratory</span><span class="switch-short">Horizon</span></button>
+      <div class="panel-switches" role="group" aria-label="Switch laboratory">
+        <button class="panel-switch" type="button" data-open="horizon" aria-label="Switch to Horizon Laboratory" title="Horizon Laboratory">
+          <svg class="switch-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#glyph-horizon"/></svg>
+          <span class="switch-long">Horizon Laboratory</span><span class="switch-short">Horizon</span>
+        </button>
+        <button class="panel-switch" type="button" data-open="midnight" aria-label="Switch to Midnight Radiance" title="Midnight Radiance">
+          <svg class="switch-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#glyph-midnight"/></svg>
+          <span class="switch-long">Midnight Radiance</span><span class="switch-short">Midnight</span>
+        </button>
+      </div>
       <a class="panel-external" href="AM-CEL01-Celestial-Architecture.html" target="_blank" rel="noopener" aria-label="Open Celestial Architecture in a new tab" title="Open in new tab">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
       </a>
@@ -369,6 +517,42 @@ body.panel-open .scrim{opacity:1;pointer-events:auto}
   <div class="panel-body">
     <div class="panel-loading" role="status"><span class="spinner" aria-hidden="true"></span><span>Opening Celestial Architecture…</span></div>
     <iframe class="lab-frame" data-src="AM-CEL01-Celestial-Architecture.html" title="Celestial Architecture — Black Sand Cove sky and ocean study"></iframe>
+  </div>
+</section>
+
+<section class="panel panel--top panel--midnight" id="panel-midnight" role="dialog" aria-modal="true" aria-labelledby="title-midnight" aria-hidden="true" inert>
+  <header class="panel-bar">
+    <div class="panel-id">
+      <span class="panel-glyph" aria-hidden="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#glyph-midnight"/></svg>
+      </span>
+      <div class="panel-titles">
+        <span class="panel-kicker">AM–LUX01</span>
+        <h2 class="panel-title" id="title-midnight"><span class="star" aria-hidden="true">✦</span> <span class="word">Midnight</span> <span class="word">Radiance</span> <span class="star" aria-hidden="true">✦</span></h2>
+      </div>
+    </div>
+    <div class="panel-tools">
+      <div class="panel-switches" role="group" aria-label="Switch laboratory">
+        <button class="panel-switch" type="button" data-open="horizon" aria-label="Switch to Horizon Laboratory" title="Horizon Laboratory">
+          <svg class="switch-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#glyph-horizon"/></svg>
+          <span class="switch-long">Horizon Laboratory</span><span class="switch-short">Horizon</span>
+        </button>
+        <button class="panel-switch" type="button" data-open="celestial" aria-label="Switch to Celestial Architecture" title="Celestial Architecture">
+          <svg class="switch-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#glyph-celestial"/></svg>
+          <span class="switch-long">Celestial Architecture</span><span class="switch-short">Celestial</span>
+        </button>
+      </div>
+      <a class="panel-external" href="AM-LUX01-Midnight-Radiance-v3.html" target="_blank" rel="noopener" aria-label="Open Midnight Radiance in a new tab" title="Open in new tab">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+      <button class="panel-close" type="button" aria-label="Close Midnight Radiance" title="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+  </header>
+  <div class="panel-body">
+    <div class="panel-loading" role="status"><span class="spinner" aria-hidden="true"></span><span>Opening Midnight Radiance…</span></div>
+    <iframe class="lab-frame" data-src="AM-LUX01-Midnight-Radiance-v3.html" title="Midnight Radiance — interactive cove moonbow and light study"></iframe>
   </div>
 </section>
 
@@ -764,6 +948,10 @@ body.panel-open .scrim{opacity:1;pointer-events:auto}
     celestial: {
       panel: document.getElementById('panel-celestial'),
       anchor: document.getElementById('lab-celestial')
+    },
+    midnight: {
+      panel: document.getElementById('panel-midnight'),
+      anchor: document.getElementById('lab-midnight')
     }
   };
   Object.values(labs).forEach(l => {
@@ -814,7 +1002,7 @@ body.panel-open .scrim{opacity:1;pointer-events:auto}
     if (!name) {
       current = null;
       scrim.setAttribute('aria-hidden', 'true');
-      body.classList.remove('panel-open', 'open-horizon', 'open-celestial');
+      body.classList.remove('panel-open', 'open-horizon', 'open-celestial', 'open-midnight');
       topbar.removeAttribute('inert');
       hub.removeAttribute('inert');
       if (pushHash) setHash(null);
@@ -883,7 +1071,7 @@ body.panel-open .scrim{opacity:1;pointer-events:auto}
   }
   window.addEventListener('hashchange', syncFromHash);
 
-  // deep links: #horizon or #celestial opens that panel
+  // deep links: #horizon, #celestial or #midnight opens that panel
   if (labs[location.hash.replace('#', '')]) syncFromHash();
 })();
 </script>
